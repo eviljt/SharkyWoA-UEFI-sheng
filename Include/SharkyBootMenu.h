@@ -2183,7 +2183,7 @@ SharkyInitMenuSpec (SHARKY_MENU_SPEC *Spec, sharky_u32 LangEn)
   Spec->LangEn = LangEn ? 1u : 0u;
   Spec->KeyboardReady = 0u;
   Spec->ItemCount = 0u;
-  SharkyCopyUtf8 (Spec->BrandName, sizeof (Spec->BrandName), "幻梦OuO");
+  Spec->BrandName[0] = 0;
   Spec->ClockText[0] = '\0';
   if (Spec->LangEn) {
     SharkyCopyUtf8 (Spec->Title, sizeof (Spec->Title), "Select Operating System");
@@ -2871,17 +2871,9 @@ SharkyMenuRenderRich (
   /* 1. Render full-screen starry-night alpine mountain lake wallpaper */
   SharkyFillBgRect (Fb, 0, 0, (sharky_i32)Fb->Width, (sharky_i32)Fb->Height);
 
-  /* 2. Top Header Bar: top-left Avatar + "幻梦OuO", top-right Clock + divider + minimalist icons */
+  /* 2. Keep the top-right clock, divider and icons in their original positions. */
   {
     sharky_i32 TopCy = L->AvatarRect.Y + L->AvatarRect.H / 2;
-    SharkyDrawBrandAvatar (Fb, L->AvatarRect.X, L->AvatarRect.Y, L->AvatarRect.W, L->ScaleNum, L->ScaleDen);
-    if (L->Spec.BrandName[0] != '\0') {
-      sharky_i32 BrandX = L->AvatarRect.X + L->AvatarRect.W + SharkyScaleI32 (26, L->ScaleNum, L->ScaleDen);
-      (void)SharkyDrawUtf8Text (Fb, &gSharkyFontLg, L->Spec.BrandName, BrandX, TopCy,
-                                SharkyScaleI32 (640, L->ScaleNum, L->ScaleDen), 0u,
-                                (L->ScaleNum * 54u) / 100u, L->ScaleDen, 0xF5F6F8u);
-    }
-
     sharky_i32 RightEdge = L->TopBarRect.X + L->TopBarRect.W;
     sharky_i32 IconSz    = SharkyScaleI32 (38, L->ScaleNum, L->ScaleDen);
     sharky_i32 GearCx    = RightEdge - IconSz / 2;
